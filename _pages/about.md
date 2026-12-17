@@ -28,7 +28,7 @@ E-mail: sideliu@outlook.com \| sliu35@tulane.edu
 <div class="publication__text" markdown="1">
 `USENIX Security '27`  **Evidence Forks: Plural Ground Truth in OOXML-to-LLM Pipelines**<br>
   <strong><u>Side Liu</u></strong>, Jiangpeng Liu, Jinwen Xin, Guojun Peng, Jiang Ming<br>
-  To Appear in Proceedings of the 36th USENIX Security Symposium
+  To Appear in Proceedings of the 36th USENIX Security Symposium (Acceptance rate 11.8%=251/2134 (Cycle 1))
 </div>
 </div>
 </li>
