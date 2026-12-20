@@ -336,7 +336,7 @@ code { font: 500 0.88em var(--mono); background: var(--bg-2); border: 1px solid 
 .bib pre { margin: 0; font: 400 13px/1.7 var(--mono); color: var(--dark-ink); white-space: pre; padding-right: 64px; }
 .copy { position: absolute; top: 14px; right: 14px; font: 500 12px var(--sans); color: var(--dark-ink); background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 .copy:hover { border-color: #55555d; }
-.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .links a { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 12px; text-decoration: none; border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; transition: border-color .15s, transform .15s; }
 .links a:hover { border-color: var(--ink); transform: translateY(-1px); }
 .links span { font-weight: 600; letter-spacing: -0.01em; }
