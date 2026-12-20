@@ -26,7 +26,7 @@ E-mail: sideliu@outlook.com \| sliu35@tulane.edu
 <li>
 <div class="publication">
 <div class="publication__text" markdown="1">
-`USENIX Security '27`  **Evidence Forks: Plural Ground Truth in OOXML-to-LLM Pipelines** <a href="https://arxiv.org/pdf/2608.25880">[pdf]</a>  <a href="/evidence-forks/">[project]</a>  <a href="https://github.com/SD957/Evidence-Forks">[code]</a><br>
+`USENIX Security '27`  **Evidence Forks: Plural Ground Truth in OOXML-to-LLM Pipelines** <a href="https://arxiv.org/pdf/2608.25880">[pdf]</a>  <a href="/evidence-forks/">[project]</a>  <a href="https://github.com/SD957/Evidence-Forks">[code]</a>  <a href="https://miksumia.com/guide.html#:~:text=Three%20of%20their%20reading%20decisions,never%20what%20the%20file%20stores.">[real-world adoption]</a><br>
   <strong><u>Side Liu</u></strong>, Jiangpeng Liu, Jinwen Xin, Guojun Peng, Jiang Ming<br>
   To Appear in Proceedings of the 36th USENIX Security Symposium (Acceptance rate 11.8%=251/2134 (Cycle 1))
 </div>

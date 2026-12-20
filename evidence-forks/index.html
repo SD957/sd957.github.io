@@ -29,6 +29,7 @@
       <a href="#mechanisms">Mechanisms</a>
       <a href="#results">Results</a>
       <a href="#ecosystem">Ecosystem</a>
+      <a href="#adoption">Adoption</a>
       <a href="#cite">Cite</a>
     </div>
     <span class="nav-venue">USENIX Security ’27</span>
@@ -235,10 +236,33 @@
 </section>
 
 <!-- 06 Cite -->
-<section class="section" id="cite">
+<section class="section" id="adoption">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">06</span>
+      <h2>Real-World Adoption</h2>
+    </div>
+    <div class="cols-2">
+      <p class="big">Our findings have already shaped how real-world software reads Office documents.</p>
+      <div class="prose">
+        <p>The developer of <a href="https://marketplace.atlassian.com/apps/2647582831/miksumia-publisher-for-confluence" target="_blank" rel="noopener">Miksumia Publisher for Confluence</a> independently audited its document readers against <strong>all 21 evidence forks</strong>, uncovering cases where hidden content and undisplayed values were published. Our research directly informed three design decisions in its open-source <a href="https://www.npmjs.com/package/docs-scribe" target="_blank" rel="noopener">docs-scribe</a> reader, including a fundamental extraction principle:</p>
+      </div>
+    </div>
+    <figure class="adopt">
+      <blockquote>“Publish what the editor shows, never what the file stores.”</blockquote>
+      <figcaption>
+        <a href="https://miksumia.com/guide.html#:~:text=Three%20of%20their%20reading%20decisions,never%20what%20the%20file%20stores." target="_blank" rel="noopener">Official acknowledgment <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/numiastowski-design/docs-scribe" target="_blank" rel="noopener">Open-source implementation <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="section alt" id="cite">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
       <h2>Cite and reproduce</h2>
     </div>
     <div class="cite-grid">
