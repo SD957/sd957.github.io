@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Forks · USENIX Security 2027</title>
+  <meta name="description" content="Evidence Forks: Plural Ground Truth in OOXML-to-LLM Pipelines. 21 specification-valid Word, Excel and PowerPoint constructions that show one fact in Microsoft Office and give another to an LLM. USENIX Security 2027.">
+  <meta property="og:title" content="Evidence Forks: Plural Ground Truth in OOXML-to-LLM Pipelines">
+  <meta property="og:description" content="One Office file, two sets of facts. 21 evidence forks, 13 extractors, 11 LLM interfaces. USENIX Security 2027.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M11 8v16M11 16c0-4 3-6 10-6M11 16c0 4 3 6 10 6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!--
+  Links to fill in before publishing (search for data-todo):
+    Paper PDF, Artifact (Zenodo DOI), Code repository.
+-->
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Evidence Forks, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M11 8v16M11 16c0-4 3-6 10-6M11 16c0 4 3 6 10 6"/></svg>
+      <span>Evidence Forks</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#mechanisms">Mechanisms</a>
+      <a href="#results">Results</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <span class="nav-venue">USENIX Security ’27</span>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>USENIX Security Symposium 2027</p>
+    <h1 class="title">Evidence <span class="grad">Forks</span></h1>
+    <p class="subtitle">Plural ground truth in OOXML-to-LLM pipelines</p>
+    <p class="lede">The same valid Word, Excel or PowerPoint file can show one set of facts in Microsoft Office and hand another to an LLM after text extraction. We found 21 ways to build such a file.</p>
+    <div class="byline">
+      <p class="authors">
+        <span>Side Liu<sup>1</sup></span><span>Jiangpeng Liu<sup>1</sup></span><span>Jinwen Xin<sup>2</sup></span><span>Guojun Peng<sup>2</sup></span><span>Jiang Ming<sup>1</sup></span>
+      </p>
+      <p class="affil"><sup>1</sup>Tulane University&ensp;&ensp;<sup>2</sup>Wuhan University</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-solid" href="https://arxiv.org/pdf/2608.25880" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper</a>
+      <a class="btn" href="#" data-todo="artifact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Artifact</a>
+      <a class="btn" href="#" data-todo="code">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+      <a class="btn" href="#cite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>BibTeX</a>
+    </div>
+  </div>
+
+  <!-- Compare stage: Office view vs extracted text, same file -->
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="stage-bar">
+        <div class="seg" id="heroTabs" role="tablist" aria-label="Example file">
+          <button role="tab" data-m="M1" class="on"><i class="fi f-xlsx"></i>Excel</button>
+          <button role="tab" data-m="M5"><i class="fi f-docx"></i>Word</button>
+          <button role="tab" data-m="M13"><i class="fi f-pptx"></i>PowerPoint</button>
+        </div>
+        <span class="stage-file" id="heroFile">AU5_000.xlsx</span>
+        <span class="stage-hint">Same file, two readers</span>
+      </div>
+      <div class="compare" id="compare">
+        <div class="layer layer-office"><span class="tag tag-l">Microsoft Office</span><div class="layer-body" id="heroOffice"></div></div>
+        <div class="fork-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="layer layer-extract"><span class="tag tag-r">Extracted text, sent to the model</span><div class="layer-body" id="heroExtract"></div></div>
+      </div>
+      <div class="qa" id="heroQA"></div>
+    </div>
+    <p class="note">Real files from our test set. The left pane re-draws what Office shows; the right pane is the verbatim output of a panel extractor on the same file. Model answers are recorded API responses.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 Overview -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>One file, two readers</h2>
+    </div>
+    <div class="cols-2">
+      <p class="big">LLM pipelines take Office files as evidence and assume the model sees what the user reviewed. It often does not.</p>
+      <div class="prose">
+        <p>Office builds its view by applying number formats, hiding sheets and rows, choosing compatibility branches and leaving metadata off the page. A text extractor makes none of these choices in the same way. Both views come from one specification-valid file, and each consumer treats its own as the truth. We call this <em>plural ground truth</em>, and the constructions that cause it <em>evidence forks</em>.</p>
+        <p>We traversed the OOXML specification, mined candidates, and confirmed 21 forks with a three-gate workflow. Each test document carries a <em>trap</em>: a fact the extractor exposes but Office never shows.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>21</b><span>evidence forks across Excel, Word and PowerPoint</span></div>
+      <div class="stat"><b>6</b><span>dimensions of view construction</span></div>
+      <div class="stat"><b>13<i>/13</i></b><span>extraction tools emit at least one trap</span></div>
+      <div class="stat"><b>48–76<i>%</i></b><span>trap rate across four native-ingestion APIs</span></div>
+      <div class="stat"><b>20<i>/21</i></b><span>forks reach a model through at least one of 11 interfaces</span></div>
+      <div class="stat"><b>0<i>/840</i></b><span>trap answers on matched clean twins</span></div>
+    </div>
+
+    <div class="flow" aria-label="How a fork splits">
+      <div class="flow-node file"><span class="k">.xlsx · .docx · .pptx</span><b>One OOXML package</b></div>
+      <div class="flow-split">
+        <div class="flow-path">
+          <span class="lane-label">Office</span>
+          <div class="flow-step">formats · state · visibility · MC branch</div>
+          <div class="flow-out benign"><span>User reviews</span><b>$57,299</b></div>
+        </div>
+        <div class="flow-path">
+          <span class="lane-label">Extractor</span>
+          <div class="flow-step">stored values · every sheet · every branch · metadata</div>
+          <div class="flow-out trap"><span>Model reads</span><b>$92,874</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dims" id="dims"></div>
+  </div>
+</section>
+
+<!-- 02 Mechanisms -->
+<section class="section alt" id="mechanisms">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>All 21 evidence forks</h2>
+    </div>
+    <p class="sec-lede">Pick a fork to see its construct, what Office shows, what an extractor returns from the same file, and what each API answered. Use ← → to step through.</p>
+
+    <div class="explorer">
+      <aside class="ex-list" id="exList" aria-label="Mechanisms"></aside>
+      <article class="ex-detail" id="exDetail" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Results -->
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Extractor reach</h2>
+    </div>
+    <div class="cols-2">
+      <p class="big">Every tool in our panel emits at least one trap. Broader traversal means more exposure, not more faithful views.</p>
+      <div class="prose">
+        <p>We pinned 13 widely used extractors and ran each on 10 realistic samples per fork. A cell is filled when the tool emits the trap on all ten, and hollow when it handles the format but stays benign on all ten. No cell was mixed. Hover a row or a column to trace it.</p>
+      </div>
+    </div>
+    <div class="matrix-wrap"><table class="matrix" id="reach"></table></div>
+    <div class="legend">
+      <span><i class="lg e"></i>emits the trap</span>
+      <span><i class="lg o"></i>handles the format, stays benign</span>
+      <span><i class="lg n"></i>does not handle the format</span>
+    </div>
+
+    <div class="sec-head sp">
+      <span class="sec-num">04</span>
+      <h2>Propagation into LLM answers</h2>
+    </div>
+    <div class="cols-2">
+      <p class="big">When the trap survives extraction, models treat it as an ordinary document fact.</p>
+      <div class="prose">
+        <p>Four native-ingestion APIs answer each document ten times; seven web chatbots each see ten distinct documents per fork. 826 of 840 document–API pairs give the same verdict on all ten trials, and all 147 web cells are consistent across their ten documents.</p>
+      </div>
+    </div>
+    <div class="matrix-wrap"><table class="matrix heat" id="prop"></table></div>
+    <div class="legend">
+      <span><i class="lg grad"></i>share of trials that assert the trap (APIs) · surfaced on all ten documents (web)</span>
+    </div>
+
+    <div class="cards-3">
+      <div class="card">
+        <span class="card-k">Same model, different door</span>
+        <p>GLM’s web chat and its file-parsing API both advertise GLM 5.2. The web chat exposes five forks the API does not.</p>
+        <div class="mini-bars"><div><span>API</span><i style="--w:47.6%"></i><b>10</b></div><div><span>Web</span><i style="--w:71.4%"></i><b>15</b></div></div>
+      </div>
+      <div class="card">
+        <span class="card-k">Same path, different models</span>
+        <p>Claude reads Office files through one document skill. Haiku 4.5, Sonnet 5 and Opus 4.8 expose the same 16 forks, mechanism for mechanism.</p>
+        <div class="mini-bars"><div><span>Haiku 4.5</span><i style="--w:76.2%"></i><b>16</b></div><div><span>Sonnet 5</span><i style="--w:76.2%"></i><b>16</b></div><div><span>Opus 4.8</span><i style="--w:76.2%"></i><b>16</b></div></div>
+      </div>
+      <div class="card">
+        <span class="card-k">Version, flag, read mode</span>
+        <p>pandoc 3.8.3 misses the off-page text box and 3.10 reads it. <code>-t markdown</code> keeps a link target that <code>-t plain</code> drops. Knowing the library is not enough.</p>
+        <div class="kv"><span>gpt-5.4 → gpt-5.5</span><b>0 forks changed</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Ecosystem -->
+<section class="section alt" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Where these paths live</h2>
+    </div>
+    <div class="cols-2">
+      <p class="big">Sixteen popular agent and RAG projects route Office files to a handful of extractor families.</p>
+      <div class="prose">
+        <p>We followed each project’s default import chain to the library that turns OOXML into text. markitdown, the widest reader in our panel (17 of 21 forks), sits behind AutoGen, GraphRAG, PrivateGPT and Onyx. Every surveyed spreadsheet default has broad reach, so switching among them is unlikely to remove exposure.</p>
+      </div>
+    </div>
+
+    <div class="eco">
+      <div class="eco-col">
+        <h3>Default leaf extractor, by project</h3>
+        <div class="proj" id="proj"></div>
+        <p class="fine">Resolved from source at one pinned commit per repository, July 2026. Stars measured July 26, 2026.</p>
+      </div>
+      <div class="eco-col">
+        <h3>How often each construction appears in ordinary files</h3>
+        <div class="bars" id="bars"></div>
+        <p class="fine">Share of 2,000 Sheetpedia XLSX, 2,000 DocxCorp DOCX or 263 public PPTX files carrying the structural signature. Sixteen are rare enough to flag on presence; the five above 2% need content or provenance checks.</p>
+      </div>
+    </div>
+
+    <div class="agent">
+      <div>
+        <span class="card-k">From answers to actions</span>
+        <p class="agent-p">We gave Claude Code and Codex CLI each fork and its clean twin, with an ordinary request such as whether to release a payment. For both agents, every fork the tool exposed led to the trap-driven decision. The clean twins never did.</p>
+      </div>
+      <div class="agent-n"><b>0</b><span>trap-driven decisions on the clean twins, for either agent</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Cite -->
+<section class="section" id="cite">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>Cite and reproduce</h2>
+    </div>
+    <div class="cite-grid">
+      <div class="bib">
+        <button class="copy" id="copyBib" type="button">Copy</button>
+<pre id="bibtex">@inproceedings{EvidenceForks,
+  author    = {Side Liu and Jiangpeng Liu and Jinwen Xin and
+               Guojun Peng and Jiang Ming},
+  title     = {{Evidence Forks: Plural Ground Truth in
+               OOXML-to-LLM Pipelines}},
+  booktitle = {Proceedings of the 36th USENIX Security Symposium
+               (USENIX Security '27)},
+  year      = {2027}
+}</pre>
+      </div>
+      <div class="links">
+        <a href="https://arxiv.org/pdf/2608.25880" target="_blank" rel="noopener"><span>Paper</span><small>arXiv 2608.25880</small><em>↗</em></a>
+        <a href="#" data-todo="artifact"><span>Artifact</span><small>210 samples, 210 clean twins, pinned 13-tool panel, Dockerfile</small><em>↗</em></a>
+        <a href="#" data-todo="code"><span>Code</span><small>Panel, fixture generator, fast detector</small><em>↗</em></a>
+      </div>
+    </div>
+    <p class="ethics"><b>Responsible use.</b> All test documents use public TAT-QA excerpts with benign, synthetic factual substitutions; none carries instructions, macros or harmful content. Before submission we sent feedback to several tested providers through their product-feedback or security channels.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Side Liu, Jiangpeng Liu, Jinwen Xin, Guojun Peng, Jiang Ming</span>
+    <span>Tulane University · Wuhan University · USENIX Security 2027</span>
+  </div>
+</footer>
+
+<script src="assets/meta.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
