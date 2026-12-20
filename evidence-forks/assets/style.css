@@ -331,12 +331,12 @@ code { font: 500 0.88em var(--mono); background: var(--bg-2); border: 1px solid 
 .agent-n span { display: block; margin-top: 10px; color: var(--dark-mute); font-size: 14px; }
 
 /* Cite */
-.cite-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.cite-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .bib { position: relative; background: var(--dark); border-radius: var(--r); padding: 26px 28px; overflow-x: auto; }
-.bib pre { margin: 0; font: 400 13px/1.7 var(--mono); color: var(--dark-ink); }
+.bib pre { margin: 0; font: 400 13px/1.7 var(--mono); color: var(--dark-ink); white-space: pre; padding-right: 64px; }
 .copy { position: absolute; top: 14px; right: 14px; font: 500 12px var(--sans); color: var(--dark-ink); background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 .copy:hover { border-color: #55555d; }
-.links { display: grid; gap: 10px; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .links a { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 12px; text-decoration: none; border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; transition: border-color .15s, transform .15s; }
 .links a:hover { border-color: var(--ink); transform: translateY(-1px); }
 .links span { font-weight: 600; letter-spacing: -0.01em; }
@@ -393,6 +393,8 @@ code { font: 500 0.88em var(--mono); background: var(--bg-2); border: 1px solid 
   .sheet col:nth-child(2) { width: 34% !important; }
   .sheet td { padding: 0 4px; font-size: 10.5px; }
   .ex-title h3 { font-size: 26px; }
+  .links { grid-template-columns: 1fr; }
+  .bib pre { white-space: pre-wrap; font-size: 12px; }
 }
 .page mark.bn { background: #f1f1f3; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); padding: 0 2px; }
 .ans-k { margin: 0 0 12px; font: 500 11px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
